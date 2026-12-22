@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { checkBackend } from "./services/apiService";
 import Header from './components/Header';
 import MatchCard from './components/MatchCard';
 import './App.css'
 import type { Match, MatchFilter } from "./types/Match";
+// import PostList from "./components/PostList";
 
 
 const matches: Match[] = [
@@ -27,6 +29,20 @@ const matches: Match[] = [
 ];
 
 function App() {
+  const [backendStatus, setBackendStatus] = useState<string>("Vérification...");
+
+  useEffect(() => {
+    async function verifyBackend() {
+      try {
+        const data = await checkBackend();
+        setBackendStatus(data.message);
+      } catch {
+        setBackendStatus("Backend indisponible");
+      }
+    }
+
+    verifyBackend();
+  }, []);
   const [filter, setFilter] = useState<MatchFilter>("all");
   const [search, setSearch] = useState<string>("");
   const filteredMatches = matches.filter((match) => {
@@ -43,6 +59,7 @@ function App() {
   return (
     <div>      
       <Header />
+      <p>Statut du serveur : {backendStatus}</p>
       <button onClick={() => setFilter("all")}>
         Tous les matchs
       </button>
@@ -83,6 +100,7 @@ function App() {
             {...match}
           />
       ))}
+      {/* <PostList/> */}
     </div>
   );
 }
