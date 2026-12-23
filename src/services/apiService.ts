@@ -1,4 +1,4 @@
-import { BackendResponse } from "../types/Api";
+import type { BackendResponse } from "../types/Api";
 
 export async function checkBackend(): Promise<BackendResponse> {
   const response = await fetch("http://localhost:3000/api/health");

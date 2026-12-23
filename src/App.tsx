@@ -4,6 +4,7 @@ import Header from './components/Header';
 import MatchCard from './components/MatchCard';
 import './App.css'
 import type { Match, MatchFilter } from "./types/Match";
+import CompetitionList from "./components/CompetitionList";
 // import PostList from "./components/PostList";
 
 
@@ -100,7 +101,7 @@ function App() {
             {...match}
           />
       ))}
-      {/* <PostList/> */}
+      <CompetitionList/>
     </div>
   );
 }
