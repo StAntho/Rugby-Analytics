@@ -1,6 +1,7 @@
 import {useState, useEffect} from 'react';
 import type { Competition } from '../types/Competition';
 import { getCompetitions } from '../services/competitionService';
+import { Link } from "react-router";
 
 function CompetitionList() {
   const [competitions, setCompetitions] = useState<Competition[]>([]);
@@ -72,6 +73,9 @@ function CompetitionList() {
                 : comp.country }</p>
 
             <p>{comp.type} - {comp.code}</p>
+            <Link to={`/competitions/${comp.id}`}>
+                Voir le détail
+            </Link>
         </article>
         ))}
     </div>

@@ -11,6 +11,7 @@ import Home from "./pages/Home";
 import Competitions from "./pages/Competitions";
 import Navigation from "./components/Naviguation";
 import NotFound from "./pages/NotFound";
+import CompetitionDetail from "./pages/CompetitionDetail";
 
 function App() {
   return (
@@ -21,6 +22,10 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/competitions" element={<Competitions />} />
+        <Route
+          path="/competitions/:id"
+          element={<CompetitionDetail />}
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </div>
