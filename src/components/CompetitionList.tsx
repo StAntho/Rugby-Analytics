@@ -2,6 +2,8 @@ import {useState, useEffect} from 'react';
 import type { Competition } from '../types/Competition';
 import { getCompetitions } from '../services/competitionService';
 import { Link } from "react-router";
+import CompetitionCard from './CompetitionCard';
+import RegionFilter from './RegionFilter';
 
 function CompetitionList() {
   const [competitions, setCompetitions] = useState<Competition[]>([]);
@@ -39,21 +41,11 @@ function CompetitionList() {
 
   return (
     <div>
-        <label htmlFor="region">Filtrer par région :</label>
-
-        <select
-            id="region"
-            value={region}
-            onChange={(event) => setRegion(event.target.value)}
-        >
-        <option value="all">Toutes les régions</option>
-
-        {regions.map((regionName) => (
-            <option key={regionName} value={regionName}>
-            {regionName}
-            </option>
-        ))}
-        </select>
+        <RegionFilter
+            regions={regions}
+            selectedRegion={region}
+            onRegionChange={setRegion}
+        ></RegionFilter>
         <h2>Liste des compétitions</h2>
         <button onClick={() => setRegion("all")}>
             Réinitialiser le filtre
@@ -64,19 +56,10 @@ function CompetitionList() {
             : `${filteredCompetitions.length} compétitions trouvées`}
         </p>
         {filteredCompetitions.map((comp) => (
-        <article key={comp.id}>
-            <h3>{comp.name}</h3>
-            <p>{comp.region}</p>
-            <p>
-            {comp.country === null
-                ? "Pays non renseigné"
-                : comp.country }</p>
-
-            <p>{comp.type} - {comp.code}</p>
-            <Link to={`/competitions/${comp.id}`}>
-                Voir le détail
-            </Link>
-        </article>
+        <CompetitionCard
+            key={comp.id}
+            competition={comp}
+        />
         ))}
     </div>
   );
